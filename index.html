@@ -1,60 +1,298 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <!-- Basic -->
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Mobile Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <!-- Site Metas -->
-  <link rel="icon" href="images/VWfavicon.png" type="image/gif" />
-  <meta name="keywords" content="" />
-  <meta name="description" content="" />
-  <meta name="author" content="" />
 
-  <title> Village Woodworking </title>
+  <!-- Search & sharing -->
+  <title>Custom Furniture &amp; Woodworking in Omaha, NE | Village Woodworking</title>
+  <meta name="description" content="Custom furniture, office builds and specialty pieces, designed and built one project at a time in Omaha, NE. Free site visit and moodboard, 3D model and prototype before we build." />
+  <meta name="author" content="Village Woodworking" />
+  <link rel="canonical" href="https://villagewoodwork.com/" />
+  <link rel="icon" href="images/VWfavicon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Village Woodworking" />
+  <meta property="og:title" content="Village Woodworking | Custom furniture and woodwork in Omaha" />
+  <meta property="og:description" content="Custom furniture, office builds and specialty pieces, designed and built one project at a time in Omaha, NE." />
+  <meta property="og:url" content="https://villagewoodwork.com/" />
+  <meta property="og:image" content="https://villagewoodwork.com/images/Portfolio/TheExecSuite.jpeg" />
+  <meta property="og:image:alt" content="The Executive's Suite: a solid white oak desk built by Village Woodworking" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Village Woodworking",
+    "url": "https://villagewoodwork.com/",
+    "image": "https://villagewoodwork.com/images/Portfolio/TheExecSuite.jpeg",
+    "logo": "https://villagewoodwork.com/images/Village-Woodworks.png",
+    "email": "village.woodwrking@gmail.com",
+    "description": "Custom furniture, office builds and specialty woodworking, designed and built one project at a time.",
+    "foundingDate": "2023",
+    "founder": { "@type": "Person", "name": "Darryl York III" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Omaha", "addressRegion": "NE", "addressCountry": "US" },
+    "areaServed": [
+      { "@type": "City", "name": "Omaha, NE" },
+      { "@type": "City", "name": "Lincoln, NE" }
+    ],
+    "sameAs": ["https://www.instagram.com/villagewoodworking/"]
+  }
+  </script>
+
+  <!--
+    ANALYTICS (off until you turn it on)
+    1. Create a free-trial site for villagewoodwork.com at https://plausible.io
+       (privacy-friendly, no cookie banner needed).
+    2. Remove the comment markers around the next line.
+    Every "Start your project" button already reports a "Start Project" event
+    (see data-vw-event below and the script at the bottom of the page), so in
+    Plausible add a custom event goal named "Start Project", and "Email Click".
+  -->
+  <!--
+  <script defer data-domain="villagewoodwork.com" src="https://plausible.io/js/script.tagged-events.js"></script>
+  -->
+
+  <!-- Show the hero photo as early as possible -->
+  <link rel="preload" as="image" href="images/Portfolio/TheExecSuite.jpeg" fetchpriority="high" />
 
   <!-- bootstrap core css -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
-
   <!-- fonts style -->
-  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet" />
   <!-- font awesome style -->
   <link href="css/font-awesome.min.css" rel="stylesheet" />
-  <!-- VW fonts style -->
-  <link rel="stylesheet" href="css/vw-fonts.css" type="text/css" charset="utf-8" />
-  <!-- owl carousel -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha256-UhQQ4fxEeABh4JrcmAJ1+16id/1dnlOEVCFOxDef9Lw=" crossorigin="anonymous" />
   <!-- Custom styles for this template -->
   <link href="css/style.css" rel="stylesheet" />
   <!-- responsive style -->
   <link href="css/responsive.css" rel="stylesheet" />
 
+  <!-- Homepage styles (only used by this page) -->
+  <style>
+    :root {
+      --vw-purple: #6F4685;
+      --vw-purple-dark: #573669;
+      --vw-rose: #B7999C;
+      --vw-cream: #F7F5F0;
+      --vw-sand: #F0E8DA;
+      --vw-ink: #272727;
+      --vw-muted: #5f5a52;
+    }
+
+    .vw-home { font-family: "Poppins", sans-serif; color: var(--vw-ink); }
+    .vw-home h1, .vw-home h2, .vw-home h3 { font-family: "Calder_dark", "Poppins", sans-serif; }
+    .vw-home p { line-height: 1.65; }
+    .vw-home img { max-width: 100%; }
+    .vw-section { padding: 72px 0; }
+    .vw-section--sand { background: var(--vw-sand); }
+    .vw-eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--vw-purple); margin-bottom: 10px;
+    }
+    .vw-section-head { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+    .vw-section-head h2 { font-size: 2.1rem; margin-bottom: 10px; text-transform: uppercase; }
+    .vw-section-head p { color: var(--vw-muted); margin: 0; }
+
+    /* Buttons: one primary action, used everywhere */
+    .vw-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 26px; border-radius: 4px;
+      font-family: "Poppins", sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: .02em;
+      background: var(--vw-purple); color: #fff; border: 2px solid var(--vw-purple);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .vw-btn:hover, .vw-btn:focus { background: var(--vw-purple-dark); border-color: var(--vw-purple-dark); color: #fff; }
+    .vw-btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.85); }
+    .vw-btn--ghost:hover, .vw-btn--ghost:focus { background: #fff; color: var(--vw-ink); border-color: #fff; }
+    .vw-btn--outline { background: transparent; color: var(--vw-purple); }
+    .vw-btn--outline:hover, .vw-btn--outline:focus { background: var(--vw-purple); color: #fff; }
+    .vw-btn:focus-visible, .vw-home a:focus-visible { outline: 3px solid var(--vw-rose); outline-offset: 3px; }
+    .vw-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .vw-cta-center { justify-content: center; margin-top: 36px; }
+
+    /* Nav button */
+    .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta {
+      background: var(--vw-purple); color: #fff; border-radius: 4px; padding: 10px 18px;
+      text-transform: none; font-family: "Poppins", sans-serif; font-weight: 600;
+    }
+    .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta:hover { background: var(--vw-purple-dark); color: #fff; }
+    @media (min-width: 992px) {
+      .custom_nav-container .navbar-nav { align-items: center; }
+      .custom_nav-container .navbar-nav .nav-item .nav-link { white-space: nowrap; margin: 10px 4px; padding: 3px 10px; }
+      .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta { margin-left: 10px; padding: 10px 18px; }
+    }
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .custom_nav-container .navbar-nav .nav-item .nav-link { font-size: .85rem; margin: 10px 1px; padding: 3px 7px; }
+      .navbar-brand span { font-size: 20px; }
+    }
+
+    /* Hero */
+    .vw-hero { position: relative; flex: 1; display: flex; align-items: flex-end; min-height: 560px; color: #fff; overflow: hidden; }
+    .vw-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .vw-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, rgba(20,14,24,.82) 0%, rgba(20,14,24,.55) 55%, rgba(20,14,24,.2) 100%);
+    }
+    .vw-hero__inner { position: relative; z-index: 2; width: 100%; padding: 64px 0 56px; }
+    .vw-hero__logo { width: 76px; height: 76px; margin-bottom: 18px; border-radius: 50%; }
+    .vw-hero .vw-eyebrow { color: #e6d5e0; }
+    .vw-hero h1 { font-size: 3rem; line-height: 1.1; max-width: 640px; margin-bottom: 18px; color: #fff; }
+    .vw-hero__sub { font-size: 1.12rem; max-width: 560px; margin-bottom: 26px; color: #f3eee8; }
+    .vw-hero__facts { margin-top: 22px; font-size: .92rem; color: #eadfe6; }
+    .vw-hero__facts span + span::before { content: "·"; margin: 0 10px; }
+    .vw-hero__caption {
+      position: absolute; right: 16px; bottom: 12px; z-index: 2; font-size: .78rem;
+      color: rgba(255,255,255,.85); background: rgba(0,0,0,.35); padding: 4px 10px; border-radius: 3px;
+    }
+
+    /* Proof strip */
+    .vw-proof { background: #fff; border-bottom: 1px solid #e8e1d6; padding: 22px 0; }
+    .vw-proof__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 40px; }
+    .vw-proof__item { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--vw-muted); }
+    .vw-proof__item strong { color: var(--vw-ink); font-weight: 600; }
+    .vw-proof__item img { height: 44px; width: auto; }
+    .vw-proof__clients { flex-basis: 100%; text-align: center; font-size: .9rem; color: var(--vw-muted); }
+    .vw-proof__clients strong { color: var(--vw-ink); }
+
+    /* Work grid */
+    .vw-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vw-work__item { position: relative; margin: 0; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .vw-work__item img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; transition: transform .4s; }
+    .vw-work__item:hover img { transform: scale(1.03); }
+    .vw-work__item figcaption { padding: 14px 16px 18px; }
+    .vw-work__item h3 { font-size: 1.15rem; margin: 0 0 4px; text-transform: uppercase; }
+    .vw-work__item p { font-size: .92rem; color: var(--vw-muted); margin: 0; }
+    .vw-work__more {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      gap: 14px; padding: 28px; min-height: 260px; background: var(--vw-purple); color: #fff; border-radius: 6px;
+    }
+    .vw-work__more h3 { color: #fff; font-size: 1.5rem; margin: 0; text-transform: uppercase; }
+    .vw-work__more p { color: #efe6ef; margin: 0; }
+
+    /* Services */
+    .vw-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vw-service {
+      display: flex; flex-direction: column; background: #fff; border-radius: 6px; padding: 28px 24px;
+      color: var(--vw-ink); border: 1px solid #e8e1d6; transition: border-color .2s, transform .2s;
+    }
+    .vw-service:hover, .vw-service:focus { border-color: var(--vw-purple); transform: translateY(-3px); color: var(--vw-ink); }
+    .vw-service .fa { font-size: 1.6rem; color: var(--vw-purple); margin-bottom: 14px; }
+    .vw-service h3 { font-size: 1.25rem; text-transform: uppercase; margin-bottom: 8px; }
+    .vw-service p { color: var(--vw-muted); font-size: .95rem; flex: 1; }
+    .vw-service__link { font-weight: 600; color: var(--vw-purple); margin-top: 8px; }
+
+    /* Process */
+    .vw-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .vw-step { background: #fff; border-radius: 6px; padding: 26px 22px; position: relative; }
+    .vw-step__num {
+      display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+      border-radius: 50%; background: var(--vw-purple); color: #fff; font-weight: 700; margin-bottom: 14px;
+    }
+    .vw-step h3 { font-size: 1.15rem; text-transform: uppercase; margin-bottom: 8px; }
+    .vw-step p { font-size: .93rem; color: var(--vw-muted); margin: 0; }
+    .vw-process__note { text-align: center; margin-top: 28px; color: var(--vw-muted); }
+    .vw-process__note strong { color: var(--vw-ink); }
+    .vw-process__visual { max-width: 720px; margin: 36px auto 0; text-align: center; }
+    .vw-process__visual img { border-radius: 6px; width: 100%; height: auto; }
+    .vw-process__visual p { font-size: .85rem; color: var(--vw-muted); margin-top: 8px; }
+
+    /* Meet Darryl */
+    .vw-maker { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+    .vw-maker__photo { margin: 0; }
+    .vw-maker__photo img { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 6px; }
+    .vw-maker__photo figcaption { font-size: .85rem; color: var(--vw-muted); margin-top: 8px; }
+    .vw-maker h2 { font-size: 2.1rem; text-transform: uppercase; margin-bottom: 16px; }
+    .vw-maker blockquote { border-left: 3px solid var(--vw-rose); padding-left: 16px; margin: 20px 0; font-style: italic; color: var(--vw-muted); }
+
+    /* Testimonials (hidden until filled in) */
+    .vw-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vw-quote { background: #fff; border-radius: 6px; padding: 26px 24px; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+    .vw-quote blockquote { margin: 0; font-size: 1rem; line-height: 1.6; }
+    .vw-quote blockquote::before { content: "\201C"; display: block; font-size: 2.6rem; line-height: 1; color: var(--vw-rose); }
+    .vw-quote figcaption { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--vw-muted); }
+    .vw-quote figcaption img { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; }
+    .vw-quote figcaption strong { display: block; color: var(--vw-ink); }
+
+    /* Journal */
+    .vw-journal {
+      display: grid; grid-template-columns: 5fr 7fr; gap: 0; background: #fff; border-radius: 6px; overflow: hidden;
+      color: var(--vw-ink); box-shadow: 0 2px 10px rgba(0,0,0,.06); max-width: 960px; margin: 0 auto;
+    }
+    .vw-journal:hover, .vw-journal:focus { color: var(--vw-ink); }
+    .vw-journal__media { background: var(--vw-sand); min-height: 240px; }
+    .vw-journal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vw-journal__body { padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .vw-journal__meta { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--vw-purple); font-weight: 600; margin-bottom: 8px; }
+    .vw-journal__title { font-family: "Calder_dark", "Poppins", sans-serif; font-size: 1.6rem; text-transform: uppercase; margin-bottom: 10px; }
+    .vw-journal__excerpt { color: var(--vw-muted); }
+    .vw-journal__read { font-weight: 600; color: var(--vw-purple); }
+    .vw-journal--simple { grid-template-columns: 1fr; text-align: center; }
+
+    /* Closing CTA */
+    .vw-close { background: var(--vw-ink); color: #fff; text-align: center; padding: 80px 0; }
+    .vw-close h2 { color: #fff; font-size: 2.3rem; text-transform: uppercase; margin-bottom: 12px; }
+    .vw-close p { color: #ddd5cc; max-width: 560px; margin: 0 auto 26px; }
+    .vw-close__email { margin-top: 18px; font-size: .95rem; color: #ddd5cc; }
+    .vw-close__email a { color: #fff; text-decoration: underline; }
+
+    /* Footer tweak: newsletter is secondary to the quote request */
+    .vw_footer__newsletter .vw-news-note { font-size: .82rem; opacity: .8; margin: -4px 0 10px; }
+
+    @media (max-width: 991px) {
+      .vw-work, .vw-services, .vw-quotes { grid-template-columns: repeat(2, 1fr); }
+      .vw-steps { grid-template-columns: repeat(2, 1fr); }
+      .vw-maker { grid-template-columns: 1fr; gap: 28px; }
+      .vw-maker__photo img { max-height: 420px; }
+      .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta { display: inline-block; }
+    }
+    @media (max-width: 767px) {
+      .vw-section { padding: 52px 0; }
+      .vw-hero { min-height: 520px; }
+      .vw-hero::before { background: linear-gradient(0deg, rgba(20,14,24,.88) 0%, rgba(20,14,24,.55) 60%, rgba(20,14,24,.3) 100%); }
+      .vw-hero h1 { font-size: 2.1rem; }
+      .vw-hero__sub { font-size: 1rem; }
+      .vw-hero__logo { width: 60px; height: 60px; }
+      .vw-hero__caption { display: none; }
+      .vw-hero .vw-cta-row .vw-btn { flex: 1 1 100%; }
+      .vw-hero__facts span { display: block; }
+      .vw-hero__facts span + span::before { content: none; }
+      .vw-section-head h2, .vw-maker h2, .vw-close h2 { font-size: 1.7rem; }
+      .vw-work, .vw-services, .vw-quotes, .vw-steps { grid-template-columns: 1fr; }
+      .vw-journal { grid-template-columns: 1fr; }
+      .vw-journal__media { min-height: 200px; max-height: 260px; }
+      .vw-journal__body { padding: 24px 20px; }
+      .vw-proof__row { gap: 14px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vw-work__item img, .vw-service { transition: none; }
+      .vw-work__item:hover img, .vw-service:hover { transform: none; }
+    }
+  </style>
 </head>
 
-<body>
+<body class="vw-home">
 
   <!-- Lead-time banner -->
   <div class="vw-lead-banner" id="vwLeadBanner">
     Current lead time: <strong> 3-6 weeks </strong>
     <span class="vw-lead-banner__dot"></span>
     <span class="vw-lead-banner__cta">
-      <a href="intake.html">Book your consultation</a>
+      <a href="intake.html" data-vw-event="Start Project">Start your project</a>
     </span>
     <button class="vw-lead-banner__close" onclick="dismissBanner()" aria-label="Dismiss">&times;</button>
   </div>
-  
+
   <div class="hero_area">
-    <!-- header section strats -->
-    <header class="header_section ">
+    <!-- header section starts -->
+    <header class="header_section">
       <div class="container-fluid">
-        <nav class="navbar navbar-expand-lg custom_nav-container ">
+        <nav class="navbar navbar-expand-lg custom_nav-container" aria-label="Main">
           <a class="navbar-brand" href="index.html">
-            <span>
-              Village Woodworking
-            </span>
+            <span>Village Woodworking</span>
           </a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class=""> </span>
@@ -62,357 +300,343 @@
 
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <div class="d-flex mx-auto flex-column flex-lg-row align-items-center">
-              <ul class="navbar-nav  ">
+              <ul class="navbar-nav">
                 <li class="nav-item active">
-                  <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item active">
-                  <a class="nav-link" href="about.html"> How We Do It</a>
+                  <a class="nav-link" href="index.html" aria-current="page">Home <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="intake.html">Contact Us</a>
+                  <a class="nav-link" href="about.html">How We Do It</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="portfolio.html"> Portfolio</a>
+                  <a class="nav-link" href="portfolio.html">Portfolio</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="journal.html">Journal</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="/shop.html">Shop</a>
+                  <a class="nav-link" href="shop.html">Shop</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="/about.html#the_fine_print">FAQs</a>
+                  <a class="nav-link" href="about.html#the_fine_print">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link vw-nav-cta" href="intake.html" data-vw-event="Start Project">Start your project</a>
                 </li>
               </ul>
             </div>
             <div class="social_box">
-              <!-- <a href="">
-                <i class="fa fa-facebook" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-twitter" aria-hidden="true"></i>
-              </a> -->
-              <a href="https://www.instagram.com/villagewoodworking/">
+              <a href="https://www.instagram.com/villagewoodworking/" target="_blank" rel="noopener" aria-label="Village Woodworking on Instagram">
                 <i class="fa fa-instagram" aria-hidden="true"></i>
               </a>
-              <!-- <a href="">
-                <i class="fa fa-youtube-play" aria-hidden="true"></i>
-              </a> -->
             </div>
           </div>
         </nav>
       </div>
     </header>
     <!-- end header section -->
-    <!-- slider section -->
-    <section class="slider_section ">
-      <div class="slider_bg_box">
-        <img src="images/Village-Woodworks.png" alt="">
-      </div>
-      <div id="customCarousel" class="carousel slide" data-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-9 col-lg-7">
-                  <div class="detail-box">
-                    <h1>
-                      Providing <br>
-                      Fine Woodworking
-                    </h1>
-                    <p>
-                      Providing you timeless pieces with luxury materials that will last for generations.
-                    </p>
-                    <div class="btn-box">
-                      <a href="portfolio.html" class="btn1">
-                        See Projects
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-9 col-lg-7">
-                  <div class="detail-box">
-                    <h1>
-                      Bringing <br>
-                      Your Ideas to Life
-                    </h1>
-                    <p>
-                      Consulation, custom 3D rendered designs, and 3D Prototyping are all a part of the artistic process.
-                    </p>
-                    <div class="btn-box">
-                      <a href="portfolio.html" class="btn1">
-                        How Do We Do It??
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-9 col-lg-7">
-                  <div class="detail-box">
-                    <h1>
-                      Fostering <br>
-                      Lifelong Relationship
-                    </h1>
-                    <p>
-                      Motivated to leave each you with a genuine satisfaction in our services, the village builds a 1 of a kind story unique to you!
-                    </p>
-                    <div class="btn-box">
-                      <a href="intake.html" class="btn1">
-                        Contact the Village
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+
+    <!-- hero section -->
+    <section class="vw-hero" aria-labelledby="vw-hero-title">
+      <img class="vw-hero__img" src="images/Portfolio/TheExecSuite.jpeg" width="1024" height="768" fetchpriority="high"
+           alt="The Executive's Suite: a curved solid white oak desk built and installed by Village Woodworking">
+      <div class="vw-hero__inner">
         <div class="container">
-          <ol class="carousel-indicators">
-            <li data-target="#customCarousel" data-slide-to="0" class="active"></li>
-            <li data-target="#customCarousel" data-slide-to="1"></li>
-            <li data-target="#customCarousel" data-slide-to="2"></li>
-          </ol>
+          <img class="vw-hero__logo" src="images/Village-Woodworks.png" width="76" height="76" alt="Village Woodworking logo">
+          <span class="vw-eyebrow d-block">Custom furniture &amp; woodwork &middot; Omaha &amp; Lincoln, NE</span>
+          <h1 id="vw-hero-title">Custom furniture and woodwork, designed and built in Omaha.</h1>
+          <p class="vw-hero__sub">
+            One project at a time. A free site visit and moodboard, then a 3D model and a 3D-printed
+            prototype, so you see your piece before we build it.
+          </p>
+          <div class="vw-cta-row">
+            <a href="intake.html" class="vw-btn" data-vw-event="Start Project">
+              Start your project <i class="fa fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="portfolio.html" class="vw-btn vw-btn--ghost">See the work</a>
+          </div>
+          <p class="vw-hero__facts">
+            <span>Current lead time: 3&ndash;6 weeks</span>
+            <span>Replies within 1&ndash;2 business days</span>
+          </p>
+        </div>
+      </div>
+      <span class="vw-hero__caption">Pictured: The Executive's Suite, solid white oak</span>
+    </section>
+    <!-- end hero section -->
+  </div>
+
+  <main>
+
+    <!-- proof strip -->
+    <section class="vw-proof" aria-label="Credentials and clients">
+      <div class="container">
+        <div class="vw-proof__row">
+          <div class="vw-proof__item"><strong>Est. 2023</strong>&nbsp;in Omaha, NE</div>
+          <a class="vw-proof__item" href="https://proremodelingomaha.org/" target="_blank" rel="noopener">
+            <img src="images/PRO Member Logo.png" width="44" height="44" alt="PRO Remodeling Omaha member logo">
+            <span><strong>Member</strong><br>PRO Remodeling Omaha</span>
+          </a>
+          <a class="vw-proof__item" href="https://www.u-ca.org/fellowship/darryl-york" target="_blank" rel="noopener">
+            <img src="images/Union.png" width="139" height="44" alt="The Union for Contemporary Art logo">
+            <span><strong>2026 Inside/Outside Fellow</strong><br>The Union for Contemporary Art</span>
+          </a>
+          <p class="vw-proof__clients">
+            Clients include <strong>JBlue Marketing Agency</strong>, <strong>Jesuit Academy</strong> and <strong>Anthony's Detailing</strong>.
+          </p>
         </div>
       </div>
     </section>
-    <!-- end slider section -->
-  </div>
 
-  <!-- service section -->
-  <section class="service_section layout_padding">
-    <div class="container">
-      <div class="heading_container heading_center">
-        <h2>
-          Services
-        </h2>
+    <!-- work section -->
+    <section class="vw-section" aria-labelledby="vw-work-title">
+      <div class="container">
+        <div class="vw-section-head">
+          <span class="vw-eyebrow">Recent work</span>
+          <h2 id="vw-work-title">Built by hand, made to last</h2>
+          <p>Finished pieces from the shop, from full office builds to everyday heirlooms.</p>
+        </div>
+        <div class="vw-work">
+          <figure class="vw-work__item">
+            <img src="images/Portfolio/TheExecSuite.jpeg" width="1024" height="768" loading="lazy" decoding="async"
+                 alt="Curved solid white oak executive desk in a finished office">
+            <figcaption>
+              <h3>The Executive's Suite</h3>
+              <p>A commanding workspace in solid white oak, built with intentional proportion.</p>
+            </figcaption>
+          </figure>
+          <figure class="vw-work__item">
+            <img src="images/Portfolio/Walnut Privacy Wall.jpeg" width="768" height="1024" loading="lazy" decoding="async"
+                 alt="Floor-to-ceiling walnut slat privacy wall">
+            <figcaption>
+              <h3>Walnut Privacy Wall</h3>
+              <p>Floor-to-ceiling walnut slat millwork for privacy, warmth and architectural weight.</p>
+            </figcaption>
+          </figure>
+          <figure class="vw-work__item">
+            <img src="images/Portfolio/Puzzle Table.jpeg" width="1086" height="725" loading="lazy" decoding="async"
+                 alt="Custom wooden puzzle table">
+            <figcaption>
+              <h3>The Puzzle Table</h3>
+              <p>A custom puzzle table designed for both function and good looks.</p>
+            </figcaption>
+          </figure>
+          <figure class="vw-work__item">
+            <img src="images/CuttingBoard.jpeg" width="1086" height="724" loading="lazy" decoding="async"
+                 alt="Edge grain maple cutting board">
+            <figcaption>
+              <h3>Cutting Boards</h3>
+              <p>An edge grain maple cutting board for fruit and vegetable prep.</p>
+            </figcaption>
+          </figure>
+          <figure class="vw-work__item">
+            <img src="images/AJ Trays.jpeg" width="1086" height="724" loading="lazy" decoding="async"
+                 alt="Wooden drink and snack trays">
+            <figcaption>
+              <h3>Drink &amp; Snack Trays</h3>
+              <p>Serving trays made for entertaining your crew.</p>
+            </figcaption>
+          </figure>
+          <div class="vw-work__more">
+            <h3>See every project</h3>
+            <p>Office builds, millwork, signs, gifts and more.</p>
+            <a href="portfolio.html" class="vw-btn vw-btn--ghost">View the portfolio</a>
+          </div>
+        </div>
+        <div class="vw-cta-row vw-cta-center">
+          <a href="intake.html" class="vw-btn" data-vw-event="Start Project">Start your project</a>
+        </div>
       </div>
-      <div class="row">
-        <div class="col-lg-4">
-          <div class="box b1">
-            <div class="img-box">
-              <img src="images/s1.jpg" alt="">
-            </div>
-            <div class="detail-box">
-              <h5>
-                Office Designs & Builds
-              </h5>
-              <p>
-                Reimagining generic space use. Custom Cabinetry, Desks, Wall Signs & plaques. 
-              </p>
-            </div>
-          </div>
+    </section>
+
+    <!-- services section -->
+    <section class="vw-section vw-section--sand" aria-labelledby="vw-services-title">
+      <div class="container">
+        <div class="vw-section-head">
+          <span class="vw-eyebrow">What we make</span>
+          <h2 id="vw-services-title">Services</h2>
         </div>
-        <div class="col-lg-4">
-          <div class="box b2">
-            <div class="img-box">
-              <img src="images/s2.jpeg" alt="">
-            </div>
-            <div class="detail-box">
-              <h5>
-                Custom Woodworking
-              </h5>
-              <p>
-                Tables, built ins, accent walls, and more! With CAD designs, 3D prints and custom laser engravings, the beauty of finished wood is brought into your space.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="box b3">
-            <div class="img-box">
-              <img src="images/s3.jpeg" alt="">
-            </div>
-            <div class="detail-box">
-              <h5>
-                Gifting & Specialty Items
-              </h5>
-              <p>
-                There are a plethora of unique items that can be crafted for your loved ones! Gifts or Trophies for employees, loved ones or clients, we want to help you give the perfect gift to those that matter most.
-              </p>
-            </div>
-          </div>
+        <div class="vw-services">
+          <a class="vw-service" href="intake.html" data-vw-event="Start Project">
+            <i class="fa fa-building-o" aria-hidden="true"></i>
+            <h3>Office designs &amp; builds</h3>
+            <p>Reimagining generic space. Custom cabinetry, desks, wall signs and plaques.</p>
+            <span class="vw-service__link">Start an office project &rarr;</span>
+          </a>
+          <a class="vw-service" href="intake.html" data-vw-event="Start Project">
+            <i class="fa fa-cube" aria-hidden="true"></i>
+            <h3>Custom woodworking</h3>
+            <p>Tables, built-ins, accent walls and more, with CAD designs, 3D prints and custom laser engraving.</p>
+            <span class="vw-service__link">Start a custom piece &rarr;</span>
+          </a>
+          <a class="vw-service" href="shop.html">
+            <i class="fa fa-gift" aria-hidden="true"></i>
+            <h3>Gifts &amp; specialty items</h3>
+            <p>Gifts and trophies for employees, clients and loved ones. Browse ready-made pieces in the shop.</p>
+            <span class="vw-service__link">Visit the shop &rarr;</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- end service section -->
-
-  <!-- about section -->
-
-  <section class="about_section layout_padding-bottom ">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6">
-          <div class="img-box">
-            <img src="images/dyork_headshot.jpeg" alt="">
-          </div>
+    <!-- process section -->
+    <section class="vw-section" aria-labelledby="vw-process-title">
+      <div class="container">
+        <div class="vw-section-head">
+          <span class="vw-eyebrow">How a commission works</span>
+          <h2 id="vw-process-title">From conversation to install</h2>
+          <p>Clear steps, and you see your piece before a single board is cut.</p>
         </div>
-        <div class="col-md-6">
-          <div class="detail-box">
-            <div class="heading_container">
-              <h2>
-                Welcome to the Village
-              </h2>
-            </div class="mission">
+        <ol class="vw-steps">
+          <li class="vw-step">
+            <span class="vw-step__num">1</span>
+            <h3>Concept &amp; moodboard</h3>
+            <p>We talk through your idea, visit your space and put together a free moodboard.</p>
+          </li>
+          <li class="vw-step">
+            <span class="vw-step__num">2</span>
+            <h3>Design &amp; prototype</h3>
+            <p>Your piece is modeled in CAD, with a 3D-printed prototype for furniture. Then you get a quote.</p>
+          </li>
+          <li class="vw-step">
+            <span class="vw-step__num">3</span>
+            <h3>Book your spot</h3>
+            <p>Review our standard contract. A 10% deposit books the project.</p>
+          </li>
+          <li class="vw-step">
+            <span class="vw-step__num">4</span>
+            <h3>Build &amp; deliver</h3>
+            <p>Your piece is built with full attention, one project at a time, and backed by our warranty.</p>
+          </li>
+        </ol>
+        <p class="vw-process__note">
+          <strong>Current lead time: 3&ndash;6 weeks.</strong> Darryl replies to every inquiry within 1&ndash;2 business days.
+          <a href="about.html">See the full process and the fine print</a>.
+        </p>
+        <div class="vw-cta-row vw-cta-center">
+          <a href="intake.html" class="vw-btn" data-vw-event="Start Project">Start your project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- meet the maker -->
+    <section class="vw-section vw-section--sand" aria-labelledby="vw-maker-title">
+      <div class="container">
+        <div class="vw-maker">
+          <figure class="vw-maker__photo">
+            <img src="images/dyork_headshot.jpeg" width="724" height="1086" loading="lazy" decoding="async"
+                 alt="Darryl York III, founder and craftsman of Village Woodworking">
+            <figcaption>Darryl York III, founder &amp; craftsman</figcaption>
+          </figure>
+          <div>
+            <span class="vw-eyebrow">Meet the maker</span>
+            <h2 id="vw-maker-title">Meet Darryl</h2>
             <p>
-              At Village Woodworking, an artistic craftsmanship is presented to the community. With custom fine furniture, offices, and smallspecialty items. The Village's mission is to create impact-fully timeless designs that enhance the lives of those whom we work with by highlighting their unique lived experiences. Inspired by the knowledge that "it takes a village", we are proud to not only build with excellence in mind, but to create lasting connections -- because our family is our village. 
+              Darryl York III was born and raised in North Omaha, a fourth-generation Omahan. He found woodworking
+              while studying computer science at Carleton College, and today he brings that technical fluency
+              together with time-honored techniques.
             </p>
-            <!-- <a href="about.html">
-              Read More
-            </a> -->
+            <p>
+              Every piece is one of a kind, made from locally sourced hardwoods, and built one project at a time.
+            </p>
+            <blockquote>
+              Inspired by the knowledge that &ldquo;it takes a village,&rdquo; we build with excellence in mind and
+              create lasting connections, because our family is our village.
+            </blockquote>
+            <div class="vw-cta-row">
+              <a href="intake.html" class="vw-btn" data-vw-event="Start Project">Start your project</a>
+              <a href="about.html" class="vw-btn vw-btn--outline">How we work</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- end about section -->
+    <!-- ==========================================================
+         TESTIMONIALS (hidden)
+         To turn this on:
+           1. Delete the line that says  START HIDDEN TESTIMONIALS
+              and the line that says     END HIDDEN TESTIMONIALS.
+           2. Replace every [BRACKETED] value with a real client's words,
+              name and project. Only use quotes clients actually gave you,
+              with their permission (the FTC bans made-up reviews).
+           3. Optional: add a photo of their finished piece in the <img>,
+              or delete the <img> line. Delete any card you don't need.
+         ========================================================== -->
+    <!-- START HIDDEN TESTIMONIALS
+    <section class="vw-section" aria-labelledby="vw-quotes-title">
+      <div class="container">
+        <div class="vw-section-head">
+          <span class="vw-eyebrow">Kind words</span>
+          <h2 id="vw-quotes-title">From our clients</h2>
+        </div>
+        <div class="vw-quotes">
+          <figure class="vw-quote">
+            <blockquote>[CLIENT QUOTE: one to three sentences, in their words.]</blockquote>
+            <figcaption>
+              <img src="images/Portfolio/[PHOTO OF THEIR PIECE].jpeg" width="56" height="56" loading="lazy" alt="[What the piece is]">
+              <span><strong>[CLIENT NAME]</strong>[Company or city] &middot; [Project, e.g. Walnut Privacy Wall]</span>
+            </figcaption>
+          </figure>
+          <figure class="vw-quote">
+            <blockquote>[CLIENT QUOTE]</blockquote>
+            <figcaption>
+              <img src="images/Portfolio/[PHOTO OF THEIR PIECE].jpeg" width="56" height="56" loading="lazy" alt="[What the piece is]">
+              <span><strong>[CLIENT NAME]</strong>[Company or city] &middot; [Project]</span>
+            </figcaption>
+          </figure>
+          <figure class="vw-quote">
+            <blockquote>[CLIENT QUOTE]</blockquote>
+            <figcaption>
+              <img src="images/Portfolio/[PHOTO OF THEIR PIECE].jpeg" width="56" height="56" loading="lazy" alt="[What the piece is]">
+              <span><strong>[CLIENT NAME]</strong>[Company or city] &middot; [Project]</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    END HIDDEN TESTIMONIALS -->
 
-  <!-- work section start -->
+    <!-- latest journal post (filled in automatically from journal.html) -->
+    <section class="vw-section" aria-labelledby="vw-journal-title">
+      <div class="container">
+        <div class="vw-section-head">
+          <span class="vw-eyebrow">From the journal</span>
+          <h2 id="vw-journal-title">Stories from the shop</h2>
+          <p>Behind-the-scenes looks at our process, our community and what's on the bench.</p>
+        </div>
+        <!-- Shown as-is if the latest post can't be loaded -->
+        <a class="vw-journal vw-journal--simple" id="vwLatestPost" href="journal.html">
+          <div class="vw-journal__body">
+            <div class="vw-journal__title">Read the Village journal</div>
+            <p class="vw-journal__excerpt">Process notes, new pieces and news from Village Woodworking.</p>
+            <span class="vw-journal__read">Visit the journal &rarr;</span>
+          </div>
+        </a>
+        <div class="vw-cta-row vw-cta-center">
+          <a href="journal.html" class="vw-btn vw-btn--outline">See all journal posts</a>
+        </div>
+      </div>
+    </section>
 
-  <section class="work_section layout_padding">
-    <div class="container-fluid pr-0">
-      <div class="heading_container">
-        <h2>
-          Our Works
-        </h2>
-        <p>
-          Check out some of the village's past work!
+    <!-- closing call to action -->
+    <section class="vw-close" aria-labelledby="vw-close-title">
+      <div class="container">
+        <h2 id="vw-close-title">Your piece starts with a conversation</h2>
+        <p>Tell us what you have in mind. The site visit and moodboard are free, and Darryl replies within 1&ndash;2 business days.</p>
+        <a href="intake.html" class="vw-btn" data-vw-event="Start Project">
+          Start your project <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <p class="vw-close__email">
+          Prefer email? Write to
+          <a href="mailto:village.woodwrking@gmail.com" data-vw-event="Email Click">village.woodwrking@gmail.com</a>
         </p>
       </div>
-      <div class="work_container">
-        <div class=" work_owl-carousel owl-carousel owl-theme ">
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/Anthony's Detailing Office.png" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  Specialty Room Design
-                </h4>
-                <p>
-                  An office design created for a local business!
-                </p>
-                <a href="/intake.html">
-                  Interested in this product?
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/CuttingBoard.jpeg" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  Cutting boards
-                </h4>
-                <p>
-                  An Edge Grain Maple Cutting Board for fruit and vegetable use.
-                </p>
-                <a href="/intake.html">
-                  Interested in this product?
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/Trophy Suite.png" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  CAD Models
-                </h4>
-                <p>
-                  CAD Model of a trophy suite for a local organization 
-                </p>
-                <a href="/intake.html">
-                  Interested in this product?
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/Rendered Bathroom.png" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  CAD Models
-                </h4>
-                <p>
-                  Rendered bathroom designs
-                </p>
-                <a href="/intake.html">
-                  Interested in this product?
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/3DJoinery.PNG" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  CAD Models
-                </h4>
-                <p>
-                  A 3D joinery model.
-                </p>
-                <a href="/intake.html">
-                  Interested in this product?
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="img-box">
-                <img src="images/AJ Trays.jpeg" alt="">
-              </div>
-              <div class="detail-box">
-                <h4>
-                  Want to See More??
-                </h4>
-                <a href="/portfolio.html">
-                  CLICK HERE FOR MORE
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
+  </main>
 
   <!-- ==========================================
-       NEW FOOTER — vw_footer
-       
-       Drop-in replacement for info_section + 
-       footer_section on any page. Copy the 
-       HTML below and the .vw_footer CSS above.
+       FOOTER — vw_footer (site-wide)
        ========================================== -->
   <footer class="vw_footer">
     <div class="vw_footer__main">
@@ -421,21 +645,21 @@
         <div class="vw_footer__brand-name">Village <span>Woodworking</span></div>
         <p class="vw_footer__tagline">Crafted with Vision, Rooted in Story.<br>From our village to yours.</p>
         <div class="vw_footer__social">
-          <a href="https://www.instagram.com/villagewoodworking/" target="_blank" aria-label="Instagram">
+          <a href="https://www.instagram.com/villagewoodworking/" target="_blank" rel="noopener" aria-label="Instagram">
             <i class="fa fa-instagram" aria-hidden="true"></i>
           </a>
         </div>
       </div>
       <div class="vw_footer__affiliation">
         <span class="vw_footer__affiliation-label">Proud Member of</span>
-        <a href="https://proremodelingomaha.org/" target="_blank">
-          <img src="images/PRO Member Logo.png" alt="PRO Remodeling Omaha Member">
+        <a href="https://proremodelingomaha.org/" target="_blank" rel="noopener">
+          <img src="images/PRO Member Logo.png" width="572" height="567" loading="lazy" alt="PRO Remodeling Omaha Member">
         </a>
       </div>
       <div class="vw_footer__affiliation">
         <span class="vw_footer__affiliation-label">Proud Fellow of</span>
-        <a href="https://www.u-ca.org/fellowship/darryl-york" target="_blank">
-          <img src="images/Union.png" alt="2026 Inside/Outside Fellow at The Union for Contemporary Art">
+        <a href="https://www.u-ca.org/fellowship/darryl-york" target="_blank" rel="noopener">
+          <img src="images/Union.png" width="399" height="126" loading="lazy" alt="2026 Inside/Outside Fellow at The Union for Contemporary Art">
         </a>
       </div>
 
@@ -448,24 +672,26 @@
             <li><a href="about.html">How We Do It</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="journal.html">Journal</a></li>
-            <li><a href="/about.html#the_fine_print">FAQs</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html#the_fine_print">FAQs</a></li>
           </ul>
         </div>
         <div class="vw_footer__nav-group">
           <h4>Connect</h4>
           <ul>
-            <li><a href="intake.html">Start a Project</a></li>
-            <li><a href="https://www.instagram.com/villagewoodworking/" target="_blank">Instagram</a></li>
-            <li><a href="mailto:village.woodwrking@gmail.com">Email Us</a></li>
+            <li><a href="intake.html" data-vw-event="Start Project">Start a Project</a></li>
+            <li><a href="https://www.instagram.com/villagewoodworking/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="mailto:village.woodwrking@gmail.com" data-vw-event="Email Click">Email Us</a></li>
           </ul>
         </div>
       </div>
 
       <!-- Newsletter column -->
       <div class="vw_footer__newsletter">
-        <h4>Newsletter</h4>
+        <h4>Journal updates</h4>
+        <p class="vw-news-note">New pieces and stories from the shop, now and then.</p>
         <div id="footerSubForm">
-          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" />
+          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" aria-label="Email address for journal updates" />
           <button id="footerSubBtn">Subscribe</button>
         </div>
         <p class="vw_footer__sub-msg" id="footerSubMsg" style="display:none;"></p>
@@ -475,17 +701,15 @@
 
     <div class="vw_footer__bottom">
       <span class="vw_footer__copyright">&copy; <span id="displayYear"></span> Village Woodworking &mdash; Lincoln &amp; Omaha, NE</span>
-      <span class="vw_footer__email"><a href="mailto:village.woodwrking@gmail.com">village.woodwrking@gmail.com</a></span>
+      <span class="vw_footer__email"><a href="mailto:village.woodwrking@gmail.com" data-vw-event="Email Click">village.woodwrking@gmail.com</a></span>
     </div>
   </footer>
 
 
-  <!-- jQery -->
+  <!-- jQuery -->
   <script src="js/jquery-3.4.1.min.js"></script>
   <!-- bootstrap js -->
   <script src="js/bootstrap.js"></script>
-  <!-- owl carousel -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
   <!-- custom js -->
   <script src="js/custom.js"></script>
 
@@ -548,8 +772,99 @@
       if (e.key === 'Enter') btn.click();
     });
   })();
-</script>
+  </script>
 
+  <script>
+  // ====================================================
+  // LATEST JOURNAL POST
+  // Reads journal.html and shows its first post card (the newest one,
+  // since new cards are added at the top of the grid). Nothing to update
+  // here when you publish: add the card to journal.html as usual.
+  // If journal.html can't be read (e.g. the page is opened straight from
+  // disk), the plain "Read the Village journal" link stays.
+  // ====================================================
+  (function () {
+    var slot = document.getElementById('vwLatestPost');
+    if (!slot || !window.fetch || !window.DOMParser) return;
+
+    function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+    fetch('journal.html', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var doc  = new DOMParser().parseFromString(html, 'text/html');
+        var card = doc.querySelector('#postGrid .jrnl_card[href]') || doc.querySelector('.jrnl_card[href]');
+        if (!card) return;
+
+        var href  = card.getAttribute('href');
+        var title = text(card.querySelector('.jrnl_card__title'));
+        if (!href || !title) return;
+
+        var img      = card.querySelector('.jrnl_card__media img');
+        var category = text(card.querySelector('.jrnl_card__category'));
+        var date     = text(card.querySelector('.jrnl_card__date'));
+        var excerpt  = text(card.querySelector('.jrnl_card__excerpt'));
+
+        slot.className = 'vw-journal';
+        slot.setAttribute('href', href);
+        slot.textContent = '';
+
+        if (img && img.getAttribute('src')) {
+          var media = document.createElement('div');
+          media.className = 'vw-journal__media';
+          var pic = document.createElement('img');
+          pic.src = img.getAttribute('src');
+          pic.alt = img.getAttribute('alt') || title;
+          pic.loading = 'lazy';
+          pic.decoding = 'async';
+          media.appendChild(pic);
+          slot.appendChild(media);
+        }
+
+        var body = document.createElement('div');
+        body.className = 'vw-journal__body';
+
+        var meta = document.createElement('div');
+        meta.className = 'vw-journal__meta';
+        meta.textContent = ['Latest post', category, date].filter(Boolean).join(' · ');
+        body.appendChild(meta);
+
+        var h = document.createElement('div');
+        h.className = 'vw-journal__title';
+        h.textContent = title;
+        body.appendChild(h);
+
+        if (excerpt) {
+          var p = document.createElement('p');
+          p.className = 'vw-journal__excerpt';
+          p.textContent = excerpt;
+          body.appendChild(p);
+        }
+
+        var read = document.createElement('span');
+        read.className = 'vw-journal__read';
+        read.textContent = 'Read the post →';
+        body.appendChild(read);
+
+        slot.appendChild(body);
+      })
+      .catch(function () { /* keep the plain journal link */ });
+  })();
+  </script>
+
+  <script>
+  // ====================================================
+  // CLICK TRACKING (works once the analytics snippet in <head> is on)
+  // Sends a "Start Project" or "Email Click" event to Plausible.
+  // ====================================================
+  (function () {
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('[data-vw-event]') : null;
+      if (!link || typeof window.plausible !== 'function') return;
+      window.plausible(link.getAttribute('data-vw-event'), { props: { location: link.className || link.textContent.trim().slice(0, 40) } });
+    });
+  })();
+  </script>
 
 </body>
 
