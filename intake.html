@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <!-- Basic -->
@@ -8,12 +8,13 @@
   <!-- Mobile Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <!-- Site Metas -->
-  <link rel="icon" href="images/VWfavicon.png" type="image/gif" />
+  <link rel="icon" href="images/VWfavicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/VWfavicon.png" />
   <meta name="keywords" content="custom furniture, woodworking, Omaha, heirloom, intake" />
   <meta name="description" content="Begin your custom project with Village Woodworking. Tell us your story and we'll craft something permanent." />
   <meta name="author" content="Village Woodworking" />
 
-  <title>Start a Project | Village Woodworking</title>
+  <title>Start Your Custom Project | Village Woodworking</title>
 
   <!-- bootstrap core css -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
@@ -57,6 +58,14 @@
     }
   </style>
 
+  <link rel="canonical" href="https://villagewoodwork.com/intake.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Village Woodworking" />
+  <meta property="og:title" content="Start Your Project | Village Woodworking" />
+  <meta property="og:description" content="Begin your custom project with Village Woodworking. Tell us your story and we'll craft something permanent." />
+  <meta property="og:url" content="https://villagewoodwork.com/intake.html" />
+  <meta property="og:image" content="https://villagewoodwork.com/images/Portfolio/TheExecSuite.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 
 <body class="sub_page">
@@ -66,7 +75,7 @@
     Current lead time: <strong> 3-6 weeks </strong>
     <span class="vw-lead-banner__dot"></span>
     <span class="vw-lead-banner__cta">
-      <a href="intake.html">Book your consultation</a>
+      <a href="intake.html" data-vw-event="Start Project">Start your project</a>
     </span>
     <button class="vw-lead-banner__close" onclick="dismissBanner()" aria-label="Dismiss">&times;</button>
   </div>
@@ -94,9 +103,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="about.html">How We Do It</a>
                 </li>
-                <li class="nav-item active">
-                  <a class="nav-link" href="intake.html">Contact Us<span class="sr-only">(current)</span></a>
-                </li>
                 <li class="nav-item">
                   <a class="nav-link" href="portfolio.html">Portfolio</a>
                 </li>
@@ -108,6 +114,9 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="/about.html#the_fine_print">FAQs</a>
+                </li>
+                <li class="nav-item active">
+                  <a class="nav-link vw-nav-cta" href="intake.html" data-vw-event="Start Project">Start your project<span class="sr-only">(current)</span></a>
                 </li>
               </ul>
             </div>
@@ -421,7 +430,8 @@
       <div class="vw_footer__newsletter">
         <h4>Newsletter</h4>
         <form action="https://formspree.io/f/xwpvjrqq" method="POST">
-          <input name="email" type="email" placeholder="Enter Your Email" />
+          <input name="email" type="email" placeholder="Enter Your Email" aria-label="Email address for updates" required />
+          <input type="text" name="_gotcha" class="vw-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit">Subscribe</button>
         </form>
       </div>
@@ -430,12 +440,13 @@
 
     <div class="vw_footer__bottom">
       <span class="vw_footer__copyright">&copy; <span id="displayYear"></span> Village Woodworking &mdash; Lincoln &amp; Omaha, NE</span>
-      <span class="vw_footer__email"><a href="/cdn-cgi/l/email-protection#06706f6a6a676163287169696271746d6f686146616b676f6a2865696b"><span class="__cf_email__" data-cfemail="3147585d5d5056541f465e5e5546435a585f5671565c50585d1f525e5c">[email&#160;protected]</span></a></span>
+      <span class="vw_footer__legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
+      <span class="vw_footer__email"><a href="mailto:village.woodwrking@gmail.com">village.woodwrking@gmail.com</a></span>
     </div>
   </footer>
 
   <!-- jQuery -->
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/jquery-3.4.1.min.js"></script>
   <!-- bootstrap js -->
   <script src="js/bootstrap.js"></script>
   <!-- custom js -->

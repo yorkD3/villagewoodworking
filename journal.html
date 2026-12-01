@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <!-- Basic -->
@@ -8,7 +8,8 @@
   <!-- Mobile Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <!-- Site Metas -->
-  <link rel="icon" href="images/VWfavicon.png" type="image/gif" />
+  <link rel="icon" href="images/VWfavicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/VWfavicon.png" />
   <meta name="keywords" content="Village Woodworking journal, custom woodworking process, behind the scenes" />
   <meta name="description" content="The Village Woodworking Journal — current projects, process documentation, and research." />
   <meta name="author" content="Village Woodworking" />
@@ -570,6 +571,14 @@
       }
     }
   </style>
+  <link rel="canonical" href="https://villagewoodwork.com/journal.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Village Woodworking" />
+  <meta property="og:title" content="Journal | Village Woodworking" />
+  <meta property="og:description" content="The Village Woodworking Journal — current projects, process documentation, and research." />
+  <meta property="og:url" content="https://villagewoodwork.com/journal.html" />
+  <meta property="og:image" content="https://villagewoodwork.com/images/Portfolio/TheExecSuite.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 
 <body class="sub_page">
@@ -654,9 +663,6 @@
                   <a class="nav-link" href="about.html">How We Do It</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="intake.html">Contact Us</a>
-                </li>
-                <li class="nav-item">
                   <a class="nav-link" href="portfolio.html">Portfolio</a>
                 </li>
                 <li class="nav-item active">
@@ -667,6 +673,9 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="/about.html#the_fine_print">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link vw-nav-cta" href="intake.html" data-vw-event="Start Project">Start your project</a>
                 </li>
               </ul>
             </div>
@@ -736,10 +745,29 @@
       =============================================
     -->
 
+    <!-- 2026 Fellows Showcase -->
+      <a class="jrnl_card" data-category="in-the-shop" href="journalPosts/2026-fellows-showcase/2026-fellows-showcase.html">
+      <div class="jrnl_card__media">
+        <img src="journalPosts/2026-fellows-showcase/images/village-woodworking-2026-fellows-showcase-share.jpg" alt="The Meditation Stool and side desk by Darryl York III at The Union for Contemporary Art" loading="lazy" />
+        <span class="jrnl_card__category">In the Shop</span>
+      </div>
+      <div class="jrnl_card__body">
+        <div class="jrnl_card__title">On View in North Omaha: The 2026 Fellows Showcase</div>
+        <p class="jrnl_card__excerpt">
+          Village Woodworking furniture is on exhibit at The Union for Contemporary
+          Art through December 5. See the work and the people who made it possible.
+        </p>
+        <div class="jrnl_card__meta">
+          <span class="jrnl_card__date">Dec 2026</span>
+          <span class="jrnl_card__read">Read</span>
+        </div>
+      </div>
+    </a>
+
     <!-- Recent Post Card-->
       <a class="jrnl_card" data-category="in-the-shop" href="journalPosts/a-gift-of-community/a-gift-of-community.html">
       <div class="jrnl_card__media">
-        <img src="journalPosts/a-gift-of-community/images/2026-Fellows-Group-Thumb.jpg" alt="A Gift of Community" />
+        <img src="journalPosts/a-gift-of-community/images/2026-Fellows-Group-Thumb.jpg" alt="The 2026 Inside/Outside Fellows group at The Union for Contemporary Art" loading="lazy" />
         <span class="jrnl_card__category">In the Shop</span>
       </div>
       <div class="jrnl_card__body">
@@ -813,7 +841,8 @@
       <div class="vw_footer__newsletter">
         <h4>Newsletter</h4>
         <div id="footerSubForm">
-          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" />
+          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" aria-label="Email address for journal updates" />
+          <input type="text" id="footerSubWebsite" name="website" class="vw-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button id="footerSubBtn">Subscribe</button>
         </div>
         <p class="vw_footer__sub-msg" id="footerSubMsg" style="display:none;"></p>
@@ -823,6 +852,7 @@
 
     <div class="vw_footer__bottom">
       <span class="vw_footer__copyright">&copy; <span id="displayYear"></span> Village Woodworking &mdash; Lincoln &amp; Omaha, NE</span>
+      <span class="vw_footer__legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
       <span class="vw_footer__email"><a href="mailto:village.woodwrking@gmail.com">village.woodwrking@gmail.com</a></span>
     </div>
   </footer>
@@ -1027,7 +1057,9 @@
       btn.addEventListener('click', function () {
         var email = input.value.trim();
 
-        if (!email || !email.includes('@') || !email.includes('.')) {
+        var trap = document.getElementById('footerSubWebsite');
+        if (trap && trap.value) return; // spam trap: real visitors never see or fill this field
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
           msg.style.display = 'block';
           msg.style.color   = '#c97a6a';
           msg.textContent   = 'Please enter a valid email.';

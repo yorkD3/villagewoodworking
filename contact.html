@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <!-- Basic -->
@@ -8,12 +8,13 @@
   <!-- Mobile Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <!-- Site Metas -->
-  <link rel="icon" href="images/favicon.png" type="image/gif" />
+  <link rel="icon" href="images/VWfavicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/VWfavicon.png" />
   <meta name="keywords" content="" />
-  <meta name="description" content="" />
+  <meta name="description" content="Contact Village Woodworking, a custom furniture and woodworking studio serving Omaha and Lincoln, Nebraska." />
   <meta name="author" content="" />
 
-  <title> Village Woodworking </title>
+  <title>Contact | Village Woodworking</title>
 
   <!-- bootstrap core css -->
   <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
@@ -33,6 +34,14 @@
   <link rel="icon" href="images/VWfavicon.png"/>
 
 
+  <link rel="canonical" href="https://villagewoodwork.com/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Village Woodworking" />
+  <meta property="og:title" content="Contact | Village Woodworking" />
+  <meta property="og:description" content="Contact Village Woodworking, a custom furniture and woodworking studio serving Omaha and Lincoln, Nebraska." />
+  <meta property="og:url" content="https://villagewoodwork.com/contact.html" />
+  <meta property="og:image" content="https://villagewoodwork.com/images/Portfolio/TheExecSuite.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 
 <body class="sub_page">
@@ -42,7 +51,7 @@
     Current lead time: <strong> 3-6 weeks </strong>
     <span class="vw-lead-banner__dot"></span>
     <span class="vw-lead-banner__cta">
-      <a href="intake.html">Book your consultation</a>
+      <a href="intake.html" data-vw-event="Start Project">Start your project</a>
     </span>
     <button class="vw-lead-banner__close" onclick="dismissBanner()" aria-label="Dismiss">&times;</button>
   </div>
@@ -71,9 +80,6 @@
                   <a class="nav-link" href="about.html"> How We Do It</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="intake.html">Contact Us</a>
-                </li>
-                <li class="nav-item">
                   <a class="nav-link" href="portfolio.html"> Portfolio</a>
                 </li>
                 <li class="nav-item">
@@ -84,6 +90,9 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="/about.html#the_fine_print">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link vw-nav-cta" href="intake.html" data-vw-event="Start Project">Start your project</a>
                 </li>
               </ul>
             </div>
@@ -115,7 +124,7 @@
       <div class="row">
         <div class="col-md-6">
           <div class="img-box">
-            <img src="images/WoodworkingMe.png" alt="" padding="10px">
+            <img src="images/WoodworkingMe.png" alt="Darryl York, founder of Village Woodworking, in the studio" loading="lazy">
           </div>
         </div>
         <div class="col-md-6">
@@ -214,7 +223,8 @@
       <div class="vw_footer__newsletter">
         <h4>Newsletter</h4>
         <div id="footerSubForm">
-          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" />
+          <input id="footerSubEmail" type="email" placeholder="Enter Your Email" aria-label="Email address for journal updates" />
+          <input type="text" id="footerSubWebsite" name="website" class="vw-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button id="footerSubBtn">Subscribe</button>
         </div>
         <p class="vw_footer__sub-msg" id="footerSubMsg" style="display:none;"></p>
@@ -224,6 +234,7 @@
 
     <div class="vw_footer__bottom">
       <span class="vw_footer__copyright">&copy; <span id="displayYear"></span> Village Woodworking &mdash; Lincoln &amp; Omaha, NE</span>
+      <span class="vw_footer__legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
       <span class="vw_footer__email"><a href="mailto:village.woodwrking@gmail.com">village.woodwrking@gmail.com</a></span>
     </div>
   </footer>
@@ -254,7 +265,9 @@
     btn.addEventListener('click', function () {
       var email = input.value.trim();
 
-      if (!email || !email.includes('@') || !email.includes('.')) {
+      var trap = document.getElementById('footerSubWebsite');
+      if (trap && trap.value) return; // spam trap: real visitors never see or fill this field
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         msg.style.display = 'block';
         msg.style.color   = '#c97a6a';
         msg.textContent   = 'Please enter a valid email.';
