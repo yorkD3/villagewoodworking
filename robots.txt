@@ -1,6 +1,15 @@
 User-agent: *
 Allow: /
 
+# Templates, drafts and private pages: not for search results
+Disallow: /journalPosts/journal-post-temp.html
+Disallow: /journalPosts/an-auction-piece/
+Disallow: /Blog%20Posts/
+Disallow: /Email%20Invite/
+Disallow: /iTeX%20Marketplace/
+Disallow: /payment-confirmation.html
+Disallow: /fonts/
+
 Sitemap: https://villagewoodwork.com/sitemap.xml
 
 # AI assistants and search tools can use this site overview:

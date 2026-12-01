@@ -4277,3 +4277,44 @@ a:focus {
     max-width: 1170px;
   }
 }
+
+/* ==========================================================
+   Accessibility + consistency overrides (Nov 2026)
+   Raises low-contrast text to WCAG AA (4.5:1) and styles the
+   site-wide "Start your project" nav button and legal links.
+   ========================================================== */
+.vw_footer__copyright { color: rgba(240, 232, 218, 0.7); font-size: 0.75rem; }
+.vw_footer__email a { color: rgba(240, 232, 218, 0.7); font-size: 0.75rem; }
+.vw_footer__affiliation-label { color: rgba(240, 232, 218, 0.75); }
+.vw_footer__newsletter input::placeholder { color: #A89F91; }
+.vw_footer__newsletter button { background-color: #6F4685; border-color: #6F4685; color: #ffffff; }
+.vw_footer__legal { font-family: "Poppins", sans-serif; font-size: 0.75rem; color: rgba(240, 232, 218, 0.7); letter-spacing: 0.06em; }
+.vw_footer__legal a { color: rgba(240, 232, 218, 0.85); text-decoration: underline; }
+.vw_footer__legal a:hover { color: #B7999C; }
+.vw-lead-banner strong { color: #ffffff; }
+.process_cta-btn, .portfolio_cta-btn { background-color: #6F4685; border-color: #6F4685; color: #ffffff; }
+.process_cta-btn:hover, .portfolio_cta-btn:hover { color: #6F4685; border-color: #6F4685; }
+.custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta {
+  background: #6F4685; color: #fff; border-radius: 4px; padding: 10px 18px;
+  text-transform: none; font-family: "Poppins", sans-serif; font-weight: 600; white-space: nowrap;
+}
+.custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta:hover { background: #4f3060; color: #fff; }
+@media (max-width: 991px) {
+  .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta { display: inline-block; margin: 8px 0; }
+}
+.hp, .vw-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+@media (min-width: 992px) {
+  .custom_nav-container .navbar-nav { align-items: center; }
+  .custom_nav-container .navbar-nav .nav-item .nav-link { white-space: nowrap; margin: 10px 4px; padding: 3px 10px; }
+  .custom_nav-container .navbar-nav .nav-item .nav-link.vw-nav-cta { margin-left: 10px; padding: 10px 18px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .custom_nav-container .navbar-nav .nav-item .nav-link { font-size: .85rem; margin: 10px 1px; padding: 3px 7px; }
+  .navbar-brand span { font-size: 20px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .custom_nav-container .social_box { display: none; } /* Instagram stays in the footer; frees room for the nav button */
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .vw_footer__main { flex-wrap: wrap; gap: 32px; }  /* stops the newsletter column running off small laptop screens */
+}
