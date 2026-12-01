@@ -10,8 +10,11 @@ TRAFFIC: only the Midlands Business Journal ad leads here. The page is
 noindexed. Keep it out of the nav and sitemap.xml, and do NOT add /Ads to
 robots.txt (a blocked page can't show search engines its noindex tag).
 
-FORM: paste your Apps Script Web app URL into REQUEST_ENDPOINT near the
-bottom. Until then the form opens the visitor's email app instead.
+FORM: sends to the same Apps Script as intake.html ("VW Project Inquiries"),
+so requests land in the "Intake Inquiries" tab of "Village Woodworking -
+Client Inquiries" and trigger the same two emails. If that script's web app
+URL ever changes, update REQUEST_ENDPOINT here along with intake.html and
+portfolio.html.
 =====================================================================
 -->
 <html lang="en">
@@ -420,8 +423,8 @@ bottom. Until then the form opens the visitor's email app instead.
 (function () {
   'use strict';
   /* ============================== CONFIG ============================== */
-  // Paste the Apps Script Web app URL (ends in /exec) between the quotes.
-  var REQUEST_ENDPOINT = 'PASTE_WEB_APP_URL_HERE';
+  // Same Apps Script Web app URL as intake.html and portfolio.html.
+  var REQUEST_ENDPOINT = 'https://script.google.com/macros/s/AKfycby0xYX4Z05nmvAfSObbbuBN1QxWk6GcZ14Id9LdBgk75a7c_uLmT6NRiWCntj3oLYUVug/exec';
   var STUDIO_EMAIL = 'village.woodwrking@gmail.com';
   var SOURCE = 'Midlands Business Journal ad (Ads/b2b)';
   /* ==================================================================== */
@@ -464,6 +467,27 @@ bottom. Until then the form opens the visitor's email app instead.
   function show() { form.hidden = true; $('done').hidden = false; $('done').focus(); }
   function idle() { sending = false; btn.disabled = false; btn.textContent = LABEL; }
 
+  // Same shape intake.html sends. source must stay 'Intake Form': the script routes on it.
+  // Fields this form doesn't ask for are left blank rather than guessed.
+  function inquiry(d) {
+    var parts = d.name.split(/\s+/);
+    return {
+      source: 'Intake Form',
+      timestamp: new Date().toISOString(),
+      firstName: parts[0],
+      lastName: parts.slice(1).join(' '),
+      email: d.email,
+      phone: d.phone.replace(/^(?=[=+\-@])/, 'Tel '),   // a leading + would be read as a formula by the sheet
+      location: '', contactMethod: '', bestTime: '',
+      projectType: 'Business walkthrough: ' + d.space,
+      budget: '',
+      projectStory: ['Business: ' + d.business, 'Type of space: ' + d.space, 'Notes: ' + (d.notes || '(none)')].join('\n'),
+      timeline: d.stage,
+      referral: SOURCE,
+      honeypot: d.website
+    };
+  }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (sending) return;
@@ -489,11 +513,11 @@ bottom. Until then the form opens the visitor's email app instead.
     sending = true; btn.disabled = true; btn.textContent = 'Sending…';
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch(REQUEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    fetch(REQUEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(inquiry(d)), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         clearTimeout(t); idle();
-        if (!res || !res.ok) return fail('The request did not go through.');
+        if (!res || res.status !== 'ok') return fail('The request did not go through.');
         track('Ad Form Submit'); show();
       })
       .catch(function () { clearTimeout(t); idle(); fail('We could not confirm the request was sent. Check your connection and try again.'); });
